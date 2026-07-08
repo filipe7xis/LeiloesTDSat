@@ -147,7 +147,8 @@ public class cadastroVIEW extends javax.swing.JFrame {
         if (cadastroNome.getText().trim().isEmpty() ||
             cadastroValor.getText().trim().isEmpty()) {
             
-            JOptionPane.showMessageDialog(null, "Preecha todos os campos.");
+            JOptionPane.showMessageDialog(null, "Preencha todos os campos.");
+            return;
         }
         
         
