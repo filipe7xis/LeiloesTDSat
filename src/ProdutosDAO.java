@@ -1,13 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-/**
- *
- * @author Adm
- */
-
 import java.sql.PreparedStatement;
 import java.sql.Connection;
 import javax.swing.JOptionPane;
@@ -84,6 +74,31 @@ public class ProdutosDAO {
         return listagem;
     }
     
+    public void venderProduto(int id){
+        
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+        
+        conn = new conectaDAO().connectDB();
+        
+        try{
+            
+            prep = conn.prepareStatement(sql);
+            
+            prep.setInt(1, id);
+            
+            prep.executeUpdate();
+            
+            JOptionPane.showMessageDialog(null, "Produto vendido com sucesso!");
+            
+            prep.close();
+            
+            conn.close();
+            
+        }catch(Exception e){
+            
+            JOptionPane.showMessageDialog(null, "Erro ao vender o produto: " + e.getMessage());
+        }
+    }
     
     
         
